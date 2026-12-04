@@ -22,10 +22,10 @@ static inline constexpr int stepsPerFrame{ 500 };
 void start()
 {
 	Context::ContextInit windowInit{
-		"Langton's Ant",
-		gridWidth,
-		gridHeight,
-		scalingFactor
+		.width = gridWidth,
+		.height = gridHeight,
+		.scaleFactor = scalingFactor,
+		.title = "Langton's Ant"
 	};
 
 	Context::RenderContext context{ windowInit };

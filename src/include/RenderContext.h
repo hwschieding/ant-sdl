@@ -5,10 +5,10 @@
 
 namespace Context {
 	struct ContextInit {
-		const char* title{};
 		int width{};
 		int height{};
 		int scaleFactor{ 1 };
+		const char* title{};
 		SDL_WindowFlags flags{ NULL };
 	};
 
