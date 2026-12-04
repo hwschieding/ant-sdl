@@ -1,7 +1,10 @@
 #include "RenderContext.h"
+#include "AntGrid.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+
+#include <stdexcept>
 #include <iostream>
 
 void start()
@@ -13,6 +16,9 @@ void start()
 	};
 
 	Context::RenderContext context{ windowInit };
+	Grid::AntGrid grid{ context, windowInit.width, windowInit.height };
+
+	grid.updateTexture();
 
 	bool running{ true };
 	SDL_Event event;
@@ -26,6 +32,10 @@ void start()
 				running = false;
 			}
 		}
+
+		SDL_RenderClear(context.renderer());
+		SDL_RenderTexture(context.renderer(), grid.texture(), NULL, NULL);
+		SDL_RenderPresent(context.renderer());
 	}
 }
 
@@ -35,7 +45,7 @@ int main(int argc, char* argv[])
 	{
 		start();
 	}
-	catch (const std::runtime_error& e)
+	catch (const std::exception& e)
 	{
 		SDL_Log("Error: %s", e.what());
 		return 1;
