@@ -8,18 +8,27 @@
 #include <stdexcept>
 //#include <iostream>
 
+static inline constexpr int gridWidth{ 300 };
+static inline constexpr int gridHeight{ gridWidth };
+static inline constexpr int scalingFactor{ 4 };
+
+static inline constexpr int antStartX{ gridWidth / 2 };
+static inline constexpr int antStartY{ gridHeight / 2 };
+
+static inline constexpr int stepsPerFrame{ 50 };
+
 void start()
 {
 	Context::ContextInit windowInit{
 		"Langton's Ant",
-		300,
-		300,
-		4
+		gridWidth,
+		gridHeight,
+		scalingFactor
 	};
 
 	Context::RenderContext context{ windowInit };
-	Grid::AntGrid grid{ context, windowInit.width, windowInit.height };
-	Simulation::Ant ant1{ 100, 100 };
+	Grid::AntGrid grid{ context, gridWidth, gridHeight };
+	Simulation::Ant ant1{ antStartX, antStartY };
 	// Simulation::Ant ant2{ 200, windowInit.height / 2 };
 
 	bool running{ true };
@@ -35,7 +44,10 @@ void start()
 			}
 		}
 
-		ant1.step(grid);
+		for (int steps{ 0 }; steps < stepsPerFrame; ++steps)
+		{
+			ant1.step(grid);
+		}
 		//ant2.step(grid);
 		grid.updateTexture();
 		
