@@ -16,10 +16,11 @@ namespace Context {
 		const char* title,
 		int width,
 		int height,
+		int scaleFactor,
 		SDL_WindowFlags flags
 	)
-		: m_windowWidth{width}
-		, m_windowHeight{height}
+		: m_windowWidth{width * scaleFactor}
+		, m_windowHeight{height * scaleFactor}
 	{
 		SDL_Log("Initializing window...");
 		initSDLOrThrow();
@@ -40,7 +41,7 @@ namespace Context {
 	}
 
 	RenderContext::RenderContext(const ContextInit& init)
-		: RenderContext::RenderContext(init.title, init.width, init.height, init.flags)
+		: RenderContext::RenderContext(init.title, init.width, init.height, init.scaleFactor, init.flags)
 	{}
 
 	RenderContext::~RenderContext() noexcept

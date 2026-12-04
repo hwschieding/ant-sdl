@@ -1,5 +1,6 @@
 #include "RenderContext.h"
 #include "AntGrid.h"
+#include "ColorConstants.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
@@ -11,13 +12,17 @@ void start()
 {
 	Context::ContextInit windowInit{
 		"Langton's Ant",
-		800,
-		800
+		200,
+		200,
+		5
 	};
 
 	Context::RenderContext context{ windowInit };
 	Grid::AntGrid grid{ context, windowInit.width, windowInit.height };
 
+	grid.updateTexture();
+
+	grid.setPixel(100, 100, colorRed);
 	grid.updateTexture();
 
 	bool running{ true };

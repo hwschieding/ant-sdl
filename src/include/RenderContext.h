@@ -8,6 +8,7 @@ namespace Context {
 		const char* title{};
 		int width{};
 		int height{};
+		int scaleFactor{ 1 };
 		SDL_WindowFlags flags{ NULL };
 	};
 
@@ -21,6 +22,7 @@ namespace Context {
 			const char* title,
 			int width,
 			int height,
+			int scaleFactor,
 			SDL_WindowFlags flags
 		);
 

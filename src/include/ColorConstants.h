@@ -5,6 +5,7 @@
 
 namespace {
 	inline constexpr Uint32 colorWhite{ 0xFFFFFFFFu };
+	inline constexpr Uint32 colorRed{ 0xFF0000FFu };
 }
 
 #endif
