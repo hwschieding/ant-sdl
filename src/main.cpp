@@ -6,16 +6,18 @@
 #include <SDL3/SDL_main.h>
 
 #include <stdexcept>
-//#include <iostream>
+#include <iostream>
 
-static inline constexpr int gridWidth{ 300 };
-static inline constexpr int gridHeight{ gridWidth };
-static inline constexpr int scalingFactor{ 4 };
+static inline constexpr int gridWidth{ 900 };
+static inline constexpr int gridHeight{ 600 };
+static inline constexpr int scalingFactor{ 2 };
 
 static inline constexpr int antStartX{ gridWidth / 2 };
 static inline constexpr int antStartY{ gridHeight / 2 };
 
-static inline constexpr int stepsPerFrame{ 50 };
+static inline constexpr int stepsPerFrame{ 500 };
+
+//static inline constexpr Uint64 infoFrequency{ 100 };
 
 void start()
 {
@@ -34,6 +36,21 @@ void start()
 	bool running{ true };
 	SDL_Event event;
 
+	Uint64 startTime{ SDL_GetTicks() };
+
+	Uint64 frameCount{ 0 };
+	Uint64 antSteps{ 0 };
+	float fps{ 0.0f };
+
+	SDL_Log(
+		"Starting ant at %i, %i on %ix%i canvas, %i steps per frame",
+		antStartX,
+		antStartY,
+		gridWidth,
+		gridHeight,
+		stepsPerFrame
+	);
+
 	while (running)
 	{
 		while (SDL_PollEvent(&event))
@@ -44,17 +61,42 @@ void start()
 			}
 		}
 
+		// Ant simulation
 		for (int steps{ 0 }; steps < stepsPerFrame; ++steps)
 		{
 			ant1.step(grid);
+			++antSteps;
 		}
-		//ant2.step(grid);
 		grid.updateTexture();
-		
+
+		// Rendering
 		SDL_RenderClear(context.renderer());
 		SDL_RenderTexture(context.renderer(), grid.texture(), NULL, NULL);
 		SDL_RenderPresent(context.renderer());
+
+		// FPS and info printing
+		++frameCount;
+
+		Uint64 now{ SDL_GetTicks() };
+		Uint64 elapsed{ now - startTime };
+
+		if (elapsed > 1000)
+		{
+			fps = static_cast<float>(frameCount) / (static_cast<float>(elapsed) / 1000.0f);
+			frameCount = 0;
+			startTime = now;
+
+			std::cout
+				<< "\r\033[2K"
+				<< "FPS: "
+				<< fps
+				<< "\tStep #"
+				<< antSteps
+				<< std::flush
+			;
+		}
 	}
+	std::cout << '\n';
 }
 
 int main(int argc, char* argv[])
