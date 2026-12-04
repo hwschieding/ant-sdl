@@ -8,6 +8,7 @@ target_sources(ant-sdl
 		"main.cpp"
 		"RenderContext.cpp"
 		"AntGrid.cpp"
+		"Ant.cpp"
 	PRIVATE FILE_SET HEADERS
 		BASE_DIRS "include"
 		FILES

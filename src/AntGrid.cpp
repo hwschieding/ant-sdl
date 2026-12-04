@@ -47,6 +47,8 @@ namespace Grid
 		{
 			m_pixels[i] = colorWhite;
 		}
+
+		updateTexture();
 	}
 
 	AntGrid::~AntGrid() noexcept
@@ -66,6 +68,16 @@ namespace Grid
 		return m_pixels;
 	}
 
+	int AntGrid::width() const noexcept
+	{
+		return m_width;
+	}
+
+	int AntGrid::height() const noexcept
+	{
+		return m_height;
+	}
+
 	void checkForOutOfBounds(bool check)
 	{
 		if (!check)
@@ -76,12 +88,12 @@ namespace Grid
 
 	void AntGrid::pixelBoundsCheck(int x, int y) const
 	{
-		checkForOutOfBounds(x < m_width && y < m_height);
+		checkForOutOfBounds((x < m_width && y < m_height) && (x >= 0 && y >= 0));
 	}
 
 	void AntGrid::pixelBoundsCheck(int idx) const
 	{
-		checkForOutOfBounds(idx < m_width * m_height);
+		checkForOutOfBounds(idx < m_width * m_height && idx >= 0);
 	}
 
 	const Uint32& AntGrid::getPixel(int x, int y) const
@@ -114,6 +126,22 @@ namespace Grid
 		pixelBoundsCheck(idx);
 
 		m_pixels[idx] = value;
+	}
+
+	void AntGrid::flipPixel(int x, int y)
+	{
+		pixelBoundsCheck(x, y);
+
+		const int idx{ (y * m_width) + x };
+
+		if (m_pixels[idx] == colorWhite)
+		{
+			m_pixels[idx] = colorBlack;
+		}
+		else
+		{
+			m_pixels[idx] = colorWhite;
+		}
 	}
 
 	void AntGrid::updateTexture() const

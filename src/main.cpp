@@ -1,29 +1,26 @@
 #include "RenderContext.h"
 #include "AntGrid.h"
-#include "ColorConstants.h"
+#include "Ant.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
 #include <stdexcept>
-#include <iostream>
+//#include <iostream>
 
 void start()
 {
 	Context::ContextInit windowInit{
 		"Langton's Ant",
-		200,
-		200,
-		5
+		300,
+		300,
+		4
 	};
 
 	Context::RenderContext context{ windowInit };
 	Grid::AntGrid grid{ context, windowInit.width, windowInit.height };
-
-	grid.updateTexture();
-
-	grid.setPixel(100, 100, colorRed);
-	grid.updateTexture();
+	Simulation::Ant ant1{ 100, 100 };
+	// Simulation::Ant ant2{ 200, windowInit.height / 2 };
 
 	bool running{ true };
 	SDL_Event event;
@@ -38,6 +35,10 @@ void start()
 			}
 		}
 
+		ant1.step(grid);
+		//ant2.step(grid);
+		grid.updateTexture();
+		
 		SDL_RenderClear(context.renderer());
 		SDL_RenderTexture(context.renderer(), grid.texture(), NULL, NULL);
 		SDL_RenderPresent(context.renderer());
