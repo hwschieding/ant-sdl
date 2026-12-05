@@ -1,6 +1,7 @@
 #include "RenderContext.h"
 #include "AntGrid.h"
 #include "Ant.h"
+#include "Canvas.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
@@ -103,7 +104,29 @@ int main(int argc, char* argv[])
 {
 	try
 	{
-		start();
+		//start();
+
+		// test code
+		Simulation::Canvas canvas{};
+
+		auto coord{ Simulation::CanvasCoord{ 140, 140 } };
+
+		std::cout << static_cast<int>(canvas.getPoint(coord)) << '\n';
+
+		Uint8* point{ canvas.getModifiablePoint(coord) };
+
+		std::cout << "Point = " << static_cast<int>(*point) << '\n';
+
+		*point = 1u;
+
+		std::cout << static_cast<int>(canvas.getPoint(coord)) << '\n';
+
+		auto coord2{ Simulation::CanvasCoord{ 141, 140 } };
+
+		std::cout << "\nGetting new point...\n";
+		Uint8 *point2{ canvas.getModifiablePoint(coord2) };
+		std::cout << "Point2 = " << static_cast<int>(*point2) << '\n';
+
 	}
 	catch (const std::exception& e)
 	{
